@@ -6,7 +6,7 @@ HemaTrust helps a hospital lab notice when the blood in a tube does not belong t
 
 ## [Open the live demo](https://claude.ai/artifact/CfCLDTbAtR1z1GnScoHzox)
 
-**[Watch the 2 minute film](docs/demo.mp4)**, with voice and captions.
+**[Watch the 2 minute film](https://cdn.jsdelivr.net/gh/Saket207/HemaTrust@main/docs/demo.mp4)**, with voice and captions. It plays right in your browser. ([Download it](docs/demo.mp4))
 
 It runs fully in your browser, with made-up patients and a simulated blockchain. No password is needed.
 
