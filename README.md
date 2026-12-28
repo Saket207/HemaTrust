@@ -2,9 +2,9 @@
 
 HemaTrust helps a hospital lab notice when the blood in a tube does not belong to the patient on the label.
 
-[![The first page of HemaTrust: a blood tube with the name Asha, and the question "Whose blood is in this tube?"](docs/images/home.jpg)](https://claude.ai/artifact/CfCLDTbAtR1z1GnScoHzox)
+[![The first page of HemaTrust: a blood tube with the name Asha, and the question "Whose blood is in this tube?"](docs/images/home.jpg)](https://hematrust.vercel.app)
 
-## [Open the live demo](https://claude.ai/artifact/CfCLDTbAtR1z1GnScoHzox)
+## [Open the live demo](https://hematrust.vercel.app)
 
 **[Watch the 2 minute film](https://cdn.jsdelivr.net/gh/Saket207/HemaTrust@main/docs/demo.mp4)**, with voice and captions. It plays right in your browser. ([Download it](docs/demo.mp4))
 
