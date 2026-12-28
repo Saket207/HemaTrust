@@ -2,6 +2,8 @@
 
 HemaTrust helps a hospital lab notice when the blood in a tube does not belong to the patient on the label.
 
+[![The first page of HemaTrust: a blood tube with the name Asha, and the question "Whose blood is in this tube?"](docs/images/home.jpg)](https://claude.ai/artifact/CfCLDTbAtR1z1GnScoHzox)
+
 ## [Open the live demo](https://claude.ai/artifact/CfCLDTbAtR1z1GnScoHzox)
 
 **[Watch the 2 minute film](docs/demo.mp4)**, with voice and captions.
@@ -40,6 +42,8 @@ A second model, trained on simulated mix-ups, can ask for a review. It can never
 | Locked | It looks like another patient, or a value is impossible |
 | First sample | There is nothing to compare with yet |
 
+![A stopped tube in the app. The stamp says Locked, with the reason and what to do now](docs/images/case.jpg)
+
 **5. Who has the last word?**
 A person. A pathologist (a doctor who studies blood and tissue) reads the reasons in plain words and decides.
 
@@ -50,8 +54,14 @@ More detail: [How the engine works](docs/03-how-the-engine-works.md).
 A first sample cannot be checked, because there is no history. HemaTrust says so, and advises a second, separate
 sample before a transfusion.
 
-A patient may bring an old report from another lab. Staff can add it, with these rules:
+A patient may bring an old report from another lab. Staff choose the PDF or a photo, and the app reads it by itself:
+the patient, the lab, the date and all blood values.
 
+![The app has read a sample report: patient number, date of birth, sex and 7 of 7 blood values](docs/images/read-report.jpg)
+
+These rules keep it safe:
+
+* **A person compares what was read with the paper before saving.** A computer can misread a digit in a photo.
 * **An old report can raise a warning. It can never clear a tube.** Only our own lab's tests can do that.
 * When the lab has three or more own results, old reports from outside are not used at all.
 * Impossible values, future dates and exact copies are refused.
@@ -164,6 +174,6 @@ The full list: [Before going live](docs/12-runbook.md#before-going-live).
 
 * Historic photos: Library of Congress, through [rawpixel](https://www.rawpixel.com). Other photos: rawpixel public domain. Film clips: [Mixkit](https://mixkit.co).
 * Design ideas from [21st.dev](https://21st.dev): the receipt printer by emiralbayrak038 and the scroll film by systra-tools.
-* Built with React, Vite, Three.js, FastAPI, Hardhat and OpenZeppelin. Icons: Lucide. Fonts: Gloock, Karla and Courier Prime.
+* Built with React, Vite, Three.js, FastAPI, Hardhat and OpenZeppelin. Reports are read with pdf.js and Tesseract.js. Icons: Lucide. Fonts: Gloock, Karla and Courier Prime.
 
 Links to every photo and clip are at the end of the story page in the demo.
