@@ -1,0 +1,7 @@
+{
+  "flag_log10_lr": 4.0,
+  "lock_log10_lr": 6.83,
+  "second_opinion_flag": 0.245796,
+  "prior_wbit": 0.0005,
+  "source": "ml.evaluation.run seed=7 n_patients=72000 2026-12-28"
+}

@@ -1,0 +1,107 @@
+# HemaTrust demo stack:  docker compose up -d --build   then open http://localhost:3000
+#
+# Settings can come from a .env file next to this file (see .env.example).
+# Two names start with DOCKER_ on purpose: .env.example points DATABASE_URL and
+# BLOCKCHAIN_RPC_URL at "postgres" and "localhost", which are wrong inside this stack.
+
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # SQLite file in the "appdata" volume. To use Postgres, start the "postgres" profile and set
+      # DOCKER_DATABASE_URL=postgresql+asyncpg://hematrust:<password>@postgres:5432/hematrust
+      # Read "Postgres" in docs/12-runbook.md first.
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-sqlite+aiosqlite:////data/hematrust.db}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      PSEUDONYM_SECRET: ${PSEUDONYM_SECRET:-}
+      AUTH_TOKEN_HOURS: ${AUTH_TOKEN_HOURS:-8}
+      MAX_FAILED_LOGINS: ${MAX_FAILED_LOGINS:-5}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      BLOCKCHAIN_ENABLED: ${BLOCKCHAIN_ENABLED:-true}
+      BLOCKCHAIN_RPC_URL: ${DOCKER_BLOCKCHAIN_RPC_URL:-http://hardhat-node:8545}
+      BLOCKCHAIN_CHAIN_ID: ${BLOCKCHAIN_CHAIN_ID:-31337}
+      BLOCKCHAIN_NETWORK_NAME: ${BLOCKCHAIN_NETWORK_NAME:-hardhat_local}
+      BLOCKCHAIN_CONTRACT_ADDRESS: ${BLOCKCHAIN_CONTRACT_ADDRESS:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./ml:/ml
+      - ./scripts:/scripts:ro
+      - appdata:/data
+    depends_on:
+      hardhat-node:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Local test chain. Deploys the audit contract each time it starts, because the chain starts empty.
+  hardhat-node:
+    image: node:20-alpine
+    working_dir: /blockchain
+    volumes:
+      - ./blockchain:/blockchain
+      # Own Linux copy of node_modules, so the one on your computer is not changed.
+      - chain_modules:/blockchain/node_modules
+    ports:
+      - "8545:8545"
+    command:
+      - sh
+      - -c
+      - |
+        rm -f /tmp/deployed
+        npm ci || exit 1
+        npx hardhat node --hostname 0.0.0.0 &
+        until npx hardhat run scripts/deploy.js --network localhost; do sleep 3; done
+        touch /tmp/deployed
+        wait
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/deployed"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 120s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Only started with:  docker compose --profile postgres up -d
+  postgres:
+    profiles: ["postgres"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hematrust}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hematrust_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-hematrust}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hematrust} -d ${POSTGRES_DB:-hematrust}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  appdata:
+  chain_modules:
+  pgdata:

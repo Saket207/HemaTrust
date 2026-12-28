@@ -1,0 +1,88 @@
+/* An enamelled laboratory printer and its paper */
+.rp {
+  --teeth-down: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg);
+  --teeth-up: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg);
+  position: relative; width: 100%; max-width: 384px; padding-bottom: 44px; user-select: none;
+}
+.rp p, .rp dl, .rp dd { margin: 0; }
+.rp-body {
+  position: relative; z-index: 1; padding: 20px 20px 40px; border-radius: 16px 16px 12px 12px; color: var(--on-dark);
+  background:
+    radial-gradient(ellipse 80% 40% at 28% 0%, color-mix(in srgb, var(--on-dark) 26%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--blood) 72%, var(--blood-deep)), var(--blood-deep) 52%, color-mix(in srgb, var(--blood-deep) 62%, var(--night)));
+  box-shadow:
+    inset 0 1.5px 0 color-mix(in srgb, var(--on-dark) 55%, transparent), inset 0 -4px 7px color-mix(in srgb, var(--night) 70%, transparent),
+    0 0 0 1.5px var(--night), 0 30px 40px -26px var(--night);
+}
+.rp-screw {
+  position: absolute; bottom: 13px; left: 9px; width: 11px; height: 11px; border-radius: 50%;
+  background: linear-gradient(35deg, transparent 44%, var(--night) 45% 55%, transparent 56%), radial-gradient(circle at 35% 30%, var(--paper-3), var(--plasma-ink));
+}
+.rp-screw + .rp-screw { left: auto; right: 9px; }
+.rp-screen {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 82px; padding: 10px 16px; border-radius: 8px;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--plasma) 5%, transparent) 3px 4px), var(--night);
+  box-shadow: inset 0 2px 8px #000, 0 1px 0 color-mix(in srgb, var(--on-dark) 28%, transparent);
+}
+.rp .rp-small { font: 700 0.875rem/1.3 var(--font-label); color: color-mix(in srgb, var(--plasma) 78%, var(--on-dark)); }
+.rp-value { font: 700 1.5rem/1.2 var(--font-label); color: color-mix(in srgb, var(--plasma) 55%, var(--on-dark)); overflow-wrap: anywhere; }
+.rp-status { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.rp-lamp { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--safe); box-shadow: inset 0 1px 1px color-mix(in srgb, var(--on-dark) 60%, transparent), 0 0 0 2px color-mix(in srgb, var(--on-dark) 20%, transparent); }
+.rp[data-phase='printing'] .rp-lamp { background: var(--plasma); animation: rp-blink 420ms steps(2, jump-none) infinite; }
+@keyframes rp-blink { from { opacity: 1; } to { opacity: 0.35; } }
+.rp-button {
+  position: relative; display: block; width: 100%; height: 52px; margin-top: 14px; overflow: hidden; border: 0; border-radius: 8px; cursor: pointer;
+  background: linear-gradient(180deg, var(--paper-3), var(--paper-2)); color: var(--ink); font: 700 1.0625rem/1 var(--font-body);
+  box-shadow: inset 0 1px 0 var(--paper-3), 0 4px 0 var(--night); transition: transform 100ms var(--ease);
+}
+.rp-button > span { position: absolute; inset: 0; display: grid; place-items: center; }
+.rp-button:active { transform: translateY(3px); }
+.rp-button:focus-visible { outline: 3px solid var(--plasma); outline-offset: 3px; }
+.rp-button[aria-disabled='true'] { cursor: default; }
+.rp-button[aria-disabled='true'] > span { color: var(--ink-soft); }
+.rp-slot {
+  position: absolute; left: 26px; right: 26px; bottom: 13px; height: 12px; border-radius: 6px; background: #000;
+  box-shadow: inset 0 2px 4px #000, 0 1px 0 color-mix(in srgb, var(--on-dark) 35%, transparent);
+}
+.rp-stub { position: absolute; left: 15px; right: 15px; top: 5px; height: 8px; background: var(--paper-2); mask: var(--teeth-down) 50% / 9px 100%; }
+
+.rp-chute { position: relative; z-index: 2; margin-top: -19px; padding: 0 41px; clip-path: inset(0 -80px -260px -80px); }
+.rp-paper { will-change: transform; touch-action: pan-y; }
+.rp[data-phase='printed'] .rp-paper, .rp[data-phase='torn'] .rp-paper { cursor: grab; }
+.rp[data-phase='printed'] .rp-paper:active, .rp[data-phase='torn'] .rp-paper:active { cursor: grabbing; }
+.rp-shadow { position: relative; }
+.rp-shadow::before { content: ''; position: absolute; inset: 0 3px 6px; box-shadow: 0 12px 26px -6px color-mix(in srgb, var(--ink) 34%, transparent); }
+.rp-roll { position: absolute; left: 0; right: 0; top: -48px; height: 49px; background: color-mix(in srgb, var(--paper-3) 80%, var(--paper-2)); }
+.rp-sheet {
+  position: relative; padding: 30px 18px 32px; color: var(--ink); font: 400 0.9375rem/1.45 var(--font-label);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--paper-3) 80%, var(--paper-2)), color-mix(in srgb, var(--paper-3) 70%, #fff) 40%, var(--paper-3));
+  mask: var(--teeth-down) 50% / 9px 100%;
+}
+.rp-sheet.is-cut { mask: var(--teeth-up) top / 9px 51% repeat-x, var(--teeth-down) bottom / 9px 51% repeat-x; }
+.rp .rp-title { font: 400 1.5rem/1.15 var(--font-display); text-align: center; text-wrap: balance; }
+.rp-center { text-align: center; }
+.rp .rp-title + .rp-center { margin-top: 4px; }
+.rp-rule { margin: 11px 0; border-top: 2px dashed var(--line-strong); opacity: 0.7; }
+.rp-line { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.rp-line dd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rp-note { display: inline-block; min-width: 3.3em; margin-left: 8px; font-size: 0.8125rem; font-weight: 400; text-align: right; color: var(--ink-soft); }
+.rp-row-none .rp-note { min-width: 0; }
+.rp-row-odd { margin: 0 -6px; padding: 0 6px; background: color-mix(in srgb, var(--blood) 11%, transparent); }
+.rp-row-odd dd, .rp-row-odd .rp-note { color: var(--blood); font-weight: 700; }
+.rp-verdict { display: grid; place-items: center; padding: 10px 0 16px; }
+.rp-ink {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 3.5px solid currentColor; border-radius: 6px;
+  outline: 1.5px solid currentColor; outline-offset: -8px; font: 700 1.3125rem/1.15 var(--font-label);
+}
+.rp-ink svg { flex: none; }
+.rp-released { color: var(--safe-ink); }
+.rp-review { color: var(--plasma-ink); }
+.rp-locked { color: var(--blood); }
+.rp-first { color: var(--cap-ink); }
+.rp-bars { display: block; width: 100%; height: 36px; fill: var(--ink); }
+.rp .rp-foot { margin-top: 8px; font-size: 0.875rem; text-wrap: balance; }
+.rp-lip { position: absolute; left: 41px; right: 41px; top: 0; height: 18px; pointer-events: none; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 48%, transparent), transparent); }
+.rp[data-phase='idle'] .rp-lip, .rp[data-phase='torn'] .rp-lip, .rp[data-phase='leaving'] .rp-lip { opacity: 0; }
+.rp-filter { position: absolute; width: 0; height: 0; }
+@media (max-width: 400px) { .rp-chute { padding: 0 33px; } .rp-lip { left: 33px; right: 33px; } .rp-slot { left: 18px; right: 18px; } .rp-sheet { padding-inline: 13px; } .rp-screw { display: none; } .rp-screen { padding-inline: 12px; } .rp-value { font-size: 1.25rem; } }
+@media (prefers-reduced-motion: reduce) { .rp-lamp { animation: none !important; } .rp-button { transition: none; } }

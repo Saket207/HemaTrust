@@ -1,0 +1,11 @@
+{
+  "network": "hardhat",
+  "chainId": "31337",
+  "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "deployerAddress": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "deployedAt": "2026-08-15T19:19:11.660Z",
+  "systemRole": "0x5719df9ef2c4678b547f89e4f5ae410dbf400fc51cf3ded434c55f6adea2c43f",
+  "pathologistRole": "0x9788f0b2e861eb282f881bdd708c8ff4bdc561ed04afcc328edc5dc328cb396b",
+  "labTechnicianRole": "0xe0ba82ae631d11cb3af9aebc5f150cb5acd405dc0ff30875411359360662eb4e",
+  "auditorRole": "0x59a1c48e5837ad7a7f3dcedcbe129bf3249ec4fbf651fd4f5e2600ead39fe2f5"
+}

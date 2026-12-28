@@ -1,0 +1,32 @@
+.ts text { text-anchor: middle; font-family: var(--font-label); font-weight: 700; fill: var(--ink); }
+.ts .ts-name { font-size: 21px; }
+.ts .ts-bed { font-size: 15px; }
+.ts .ts-small { font-size: 13.5px; }
+.ts .ts-on-cap { fill: var(--paper-3); }
+.ts .ts-plate { font: 400 29px/1 var(--font-display); }
+.ts .ts-status { font-size: 17px; text-anchor: start; fill: currentColor; }
+.ts-ink { fill: var(--ink); }
+.ts-shadow { fill: var(--ink); opacity: 0.14; }
+.ts-glass { fill: color-mix(in srgb, var(--paper-3) 60%, transparent); stroke: var(--ink); stroke-width: 2; }
+.ts-blood { fill: var(--blood); }
+.ts-deep { fill: var(--blood-deep); opacity: 0.5; }
+.ts-blood-top { fill: color-mix(in srgb, var(--blood) 75%, var(--plasma)); }
+.ts-shine { stroke: var(--paper-3); stroke-width: 5; stroke-linecap: round; opacity: 0.6; }
+.ts-cap { fill: var(--cap); stroke: var(--ink); stroke-width: 2; }
+.ts-rib { stroke: var(--cap-ink); stroke-width: 1.6; fill: none; }
+.ts-label { fill: var(--paper-3); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.ts-band-plasma, .ts-tag-plasma { fill: var(--plasma); stroke: var(--ink); stroke-width: 1.4; }
+.ts-band-cap, .ts-tag-cap { fill: var(--cap-ink); stroke: var(--ink); stroke-width: 1.4; }
+.ts-tag-safe { fill: var(--safe); stroke: var(--ink); stroke-width: 1.4; }
+.ts-tag-blood { fill: var(--blood); stroke: var(--ink); stroke-width: 1.4; }
+.ts-word-safe-ink { color: var(--safe-ink); }
+.ts-word-plasma-ink { color: var(--plasma-ink); }
+.ts-word-blood { color: var(--blood); }
+.ts-word-cap-ink { color: var(--cap-ink); }
+.ts-ring { fill: none; stroke: var(--blood); stroke-width: 6; }
+.ts-rack { fill: color-mix(in srgb, var(--plasma-ink) 62%, var(--paper-2)); stroke: var(--ink); stroke-width: 2; }
+.ts-arrow { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0; }
+.ts-string { fill: none; stroke: var(--ink-soft); stroke-width: 2.4; }
+.ts-cell { fill: var(--blood); }
+.ts-cell-dip { fill: var(--blood-deep); opacity: 0.75; }
+.ts-cell-light { fill: none; stroke: color-mix(in srgb, var(--blood) 45%, var(--paper-3)); stroke-linecap: round; opacity: 0.7; }

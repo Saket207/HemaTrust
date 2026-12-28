@@ -1,0 +1,88 @@
+/* HemaTrust design tokens: a 1960s-70s blood laboratory manual.
+   Colours come from the subject: blood, plasma, the lavender cap of a CBC tube, aged paper and printing ink. */
+:root {
+  color-scheme: light;
+
+  --paper: #F3E7D3;
+  --paper-2: #E9D8BC;
+  --paper-3: #FBF4E6;
+  --ink: #221314;
+  --ink-soft: #6A5148;
+  --blood: #B3121F;
+  --blood-deep: #6B0D18;
+  --night: #1D0A0D;
+  --plasma: #E2AE3F;
+  --plasma-ink: #7A5200;
+  --cap: #7C6BB0;
+  --cap-ink: #53438A;
+  --safe: #2F6F62;
+  --safe-ink: #22574C;
+  --on-dark: #F8EBD8;
+  --on-dark-soft: #D9BDAA;
+  --line: rgba(34, 19, 20, 0.22);
+  --line-strong: rgba(34, 19, 20, 0.6);
+
+  --font-display: 'Gloock', 'Abril Fatface', Georgia, serif;
+  --font-body: 'Karla', 'Segoe UI', system-ui, sans-serif;
+  --font-label: 'Courier Prime', 'Courier New', monospace;
+
+  --radius: 4px;
+  --radius-lg: 10px;
+  --shadow-print: 5px 5px 0 rgba(34, 19, 20, 0.14);
+  --shadow-lift: 0 18px 40px -18px rgba(60, 10, 16, 0.45);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --max: 1240px;
+
+  /* Names used by the workspace pages, pointed at the palette above */
+  --bg-app: var(--paper);
+  --bg-card: var(--paper-3);
+  --bg-card-hover: #FFF9EE;
+  --bg-card-elevated: #FFF9EE;
+  --bg-glass: rgba(251, 244, 230, 0.82);
+  --bg-subtle: rgba(34, 19, 20, 0.045);
+  --border-subtle: var(--line);
+  --border-medium: rgba(34, 19, 20, 0.38);
+  --border-glow: var(--blood);
+  --text-primary: var(--ink);
+  --text-secondary: #4F3A34;
+  --text-muted: var(--ink-soft);
+  --text-inverse: var(--on-dark);
+
+  --risk-proceed: var(--safe-ink);
+  --risk-proceed-bg: rgba(47, 111, 98, 0.13);
+  --risk-proceed-border: rgba(47, 111, 98, 0.5);
+  --risk-review: var(--plasma-ink);
+  --risk-review-bg: rgba(226, 174, 63, 0.24);
+  --risk-review-border: rgba(150, 104, 10, 0.55);
+  --risk-hardlock: #A00F1B;
+  --risk-hardlock-bg: rgba(179, 18, 31, 0.1);
+  --risk-hardlock-border: rgba(179, 18, 31, 0.5);
+  --state-baseline-establishing: var(--cap-ink);
+  --state-baseline-establishing-bg: rgba(124, 107, 176, 0.16);
+  --state-baseline-establishing-border: rgba(83, 67, 138, 0.45);
+  --state-confound: var(--plasma-ink);
+  --state-confound-bg: rgba(226, 174, 63, 0.18);
+  --state-confound-border: rgba(150, 104, 10, 0.45);
+  --state-sparse: var(--cap-ink);
+  --state-sparse-bg: rgba(124, 107, 176, 0.14);
+  --state-sparse-border: rgba(83, 67, 138, 0.4);
+  --state-stale: var(--plasma-ink);
+  --state-stale-bg: rgba(226, 174, 63, 0.18);
+  --state-stale-border: rgba(150, 104, 10, 0.45);
+
+  --primary: var(--blood);
+  --primary-hover: #8F0E18;
+  --primary-glow: rgba(179, 18, 31, 0.2);
+  --blockchain-accent: var(--cap-ink);
+  --blockchain-bg: rgba(124, 107, 176, 0.13);
+  --blockchain-border: rgba(83, 67, 138, 0.42);
+
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-label);
+  --shadow-sm: 0 1px 0 rgba(34, 19, 20, 0.12);
+  --shadow-md: var(--shadow-print);
+  --shadow-lg: var(--shadow-lift);
+  --shadow-glow: none;
+  --transition-fast: 150ms var(--ease);
+  --transition-normal: 260ms var(--ease);
+}

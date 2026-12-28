@@ -1,0 +1,12 @@
+# Kept out of the image: secrets, local data, and files made on your own computer.
+.env
+.env.*
+*.db
+*.db-*
+venv/
+.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+tests/

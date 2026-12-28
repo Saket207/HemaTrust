@@ -1,0 +1,92 @@
+/* A first test, and old reports from another lab */
+.nf { background: var(--paper); }
+.nf h2 + p { font-size: 1.125rem; }
+
+/* The empty tube */
+.nf-new-patient { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; overflow: hidden; background: var(--night); color: var(--on-dark); }
+.nf-new-patient > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.nf-new-patient::after { content: ''; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(29, 10, 13, 0.86) 34%, rgba(29, 10, 13, 0.05) 68%); }
+.nf-np-copy { position: relative; z-index: 1; width: min(30rem, 42vw); margin: 6rem max(clamp(1rem, 4vw, 2rem), calc((100vw - var(--max)) / 2)) 4rem auto; }
+.nf-np-copy p { margin: 1rem 0 0; font-size: 1.125rem; }
+.nf-np-copy .nf-card { position: relative; margin: 1.8rem 0; padding: 1.1rem 1.3rem 1.5rem; background: var(--paper-3); color: var(--ink); border-radius: 3px; transform: rotate(-1.2deg); box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.9); }
+.nf-card p { margin: 0; font: 400 1.6rem/1.2 var(--font-display); }
+.nf-card > span:not(.nf-stamp) { font: 400 0.9375rem var(--font-label); }
+.nf-card i { display: block; height: 1.9rem; border-bottom: 1px solid var(--line-strong); }
+.nf-card .nf-stamp { position: absolute; right: 1.2rem; bottom: 2.2rem; font-size: 1.35rem; }
+
+.nf-stamp {
+  display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.6rem; border: 3px solid currentColor; border-radius: 5px;
+  background: color-mix(in srgb, var(--paper-3) 86%, transparent); font: 700 1rem/1.1 var(--font-label); white-space: nowrap;
+}
+.nf-stamp svg { flex: none; }
+.nf-first { color: var(--cap-ink); }
+.nf-review { color: var(--plasma-ink); }
+.nf-released { color: var(--safe-ink); }
+.nf-ink { color: var(--ink); border-style: dashed; }
+
+/* The desk */
+.nf-in { max-width: var(--max); margin: 0 auto; padding: 7rem clamp(1rem, 4vw, 2rem); }
+.nf-head { max-width: 44rem; }
+.nf-work { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; margin-top: 3rem; }
+.nf-desk {
+  position: sticky; top: 96px; display: flex; justify-content: center; gap: 5%; padding: 3.2rem 2rem; border-radius: 8px; overflow: hidden;
+  background: radial-gradient(rgba(248, 235, 216, 0.09) 1px, transparent 1.5px) 0 0 / 7px 7px, linear-gradient(160deg, var(--blood-deep), var(--night));
+  box-shadow: inset 0 0 0 1px var(--night), inset 0 0 0 7px rgba(226, 174, 63, 0.24);
+}
+.nf-paper { position: relative; z-index: 1; flex: 0 1 17rem; min-width: 0; }
+.nf-new { z-index: 2; rotate: 2deg; isolation: isolate; }
+.nf-sheet { padding: 1.3rem 1.2rem 1.4rem; background: var(--paper-3); color: var(--ink); border-radius: 2px; box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.85); }
+.nf-old .nf-sheet { background: color-mix(in srgb, var(--paper-2) 82%, var(--plasma)); }
+.nf-under { position: absolute; inset: 0; background: var(--paper-3); border: 1px solid var(--line-strong); border-radius: 2px; }
+.nf-sheet p, .nf-sheet dl, .nf-sheet dd { margin: 0; }
+.nf-from { font: 400 1.55rem/1.15 var(--font-display); }
+.nf-when { font: 400 1rem/1.4 var(--font-label); }
+.nf-sheet dl { margin: 0.9rem 0; border-top: 1px solid var(--line-strong); }
+.nf-sheet dl div { display: flex; justify-content: space-between; gap: 0.3rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); font: 400 1.0625rem/1.2 var(--font-label); }
+.nf-sheet dd { font-weight: 700; }
+.nf-sheet .is-odd dd { color: var(--blood); text-decoration: underline wavy 1.5px; text-underline-offset: 4px; }
+.nf-mark { display: grid; justify-items: start; align-content: start; gap: 0.7rem; min-height: 5rem; }
+.nf-tape { padding: 0.15rem 0.5rem; background: var(--ink); color: var(--on-dark); font: 700 0.9375rem/1.4 var(--font-label); }
+.nf-tape { order: -1; }
+
+.nf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.6rem; }
+.nf-steps h3, .nf-limit h3 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); }
+.nf-steps li > p { margin: 0.9rem 0 0; }
+.nf-steps li:nth-child(1) > p { min-height: 4.6em; }
+.nf-choose, .nf-ways, .nf-own { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
+.nf-steps button {
+  display: inline-flex; align-items: center; gap: 0.7rem; min-height: 52px; padding: 0.5rem 1.1rem; background: var(--paper-3); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 6px; font: 700 1.0625rem/1.2 var(--font-body); text-align: left; cursor: pointer; transition: transform 160ms var(--ease);
+}
+.nf-steps button:hover { transform: translateY(-2px); }
+.nf-steps button:active { transform: translateY(1px); }
+.nf-steps button[aria-pressed='true'] { background: var(--ink); color: var(--on-dark); }
+.nf-steps button svg { flex: none; }
+.nf-ways { display: grid; }
+.nf-own { align-items: center; gap: 1.2rem; } .nf-tubes { display: inline-flex; gap: 0.5rem; }
+
+.nf-limit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 3vw, 3rem); margin-top: 4rem; padding-top: 1.6rem; border-top: 3px solid var(--ink); }
+.nf-limit p { margin: 0; }
+
+@media (max-width: 860px) {
+  .nf-new-patient { align-items: end; min-height: 0; }
+  .nf-new-patient > img { height: 56svh; bottom: auto; object-position: 62% 30%; }
+  .nf-new-patient::after { background: linear-gradient(0deg, var(--night) calc(100% - 56svh), rgba(29, 10, 13, 0.1) calc(100% - 26svh)); }
+  .nf-np-copy { width: auto; margin: 42svh 1rem 3.5rem; }
+  .nf-card .nf-stamp { right: 0.9rem; }
+  .nf-in { padding: 4rem 1rem; }
+  .nf-work { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; margin-top: 1.6rem; }
+  /* The desk stays in view while the thumb works below it */
+  .nf-desk { top: 66px; z-index: 3; margin: 0 -1rem; padding: 1.5rem 0.75rem; gap: 0.75rem; border-radius: 0; box-shadow: 0 14px 18px -12px rgba(29, 10, 13, 0.6); }
+  .nf-paper { flex: 1 1 0; }
+  .nf-sheet { padding: 0.7rem 0.65rem 0.8rem; }
+  .nf-from { font-size: 1.2rem; } .nf-when { font-size: 0.875rem; }
+  .nf-sheet dl { margin: 0.4rem 0 0.6rem; } .nf-sheet dl div { padding: 0.22rem 0; font-size: 0.875rem; }
+  .nf-mark { min-height: 4rem; gap: 0.45rem; } .nf-tape { font-size: 0.8125rem; }
+  .nf-desk .nf-stamp { gap: 0.3rem; padding: 0.3rem 0.35rem; border-width: 2px; font-size: 0.875rem; } .nf-desk .nf-stamp svg { width: 15px; height: 15px; }
+  .nf-steps { gap: 2.2rem; } .nf-steps li:nth-child(1) > p { min-height: 6.4em; }
+  .nf-choose { display: grid; grid-template-columns: 1fr 1fr; } .nf-choose button { justify-content: center; text-align: center; padding-inline: 0.5rem; }
+  .nf-own button { flex: 1 1 auto; }
+  .nf-limit { grid-template-columns: minmax(0, 1fr); margin-top: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .nf-steps button { transition: none; } .nf-steps button:hover, .nf-steps button:active { transform: none; } }

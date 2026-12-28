@@ -1,0 +1,1081 @@
+{
+  "generated_at": "2026-12-28T14:34:32.315059+00:00",
+  "data": "SIMULATED stress-test cohort (not real patients)",
+  "cohort": {
+    "patients": 72000,
+    "train_patients": 48000,
+    "validation_patients": 12000,
+    "test_patients": 12000,
+    "seed": 7,
+    "samples_scored": 432989,
+    "test_samples": 72213,
+    "test_swaps": 2156,
+    "swap_rate_in_test_set": 0.0299,
+    "real_world_prevalence_used": 0.0005
+  },
+  "alarm_budget": {
+    "review": 0.01,
+    "hard_lock": 0.001
+  },
+  "thresholds": {
+    "flag_log10_lr": 4.0,
+    "lock_log10_lr": 6.83,
+    "second_opinion_flag": 0.245796,
+    "prior_wbit": 0.0005,
+    "source": "ml.evaluation.run seed=7 n_patients=72000 2026-12-28"
+  },
+  "methods": [
+    {
+      "method": "Classic delta check (MCV > 3 fL or Hgb > 2 g/dL)",
+      "samples": 72213,
+      "swaps": 2156,
+      "sensitivity": 0.7913,
+      "specificity": 0.8785,
+      "false_alarm_rate": 0.1215,
+      "auroc": 0.9017,
+      "real_world_ppv": 0.0032,
+      "false_alarms_per_10000_samples": 1214.8,
+      "swaps_caught_per_10000_samples": 3.96,
+      "sensitivity_95ci": [
+        0.7735,
+        0.8088
+      ],
+      "specificity_95ci": [
+        0.8753,
+        0.8813
+      ]
+    },
+    {
+      "method": "Previous HemaTrust rule matrix",
+      "samples": 72213,
+      "swaps": 2156,
+      "sensitivity": 0.4077,
+      "specificity": 0.9954,
+      "false_alarm_rate": 0.0046,
+      "auroc": 0.6982,
+      "real_world_ppv": 0.0422,
+      "false_alarms_per_10000_samples": 46.2,
+      "swaps_caught_per_10000_samples": 2.04,
+      "sensitivity_95ci": [
+        0.3861,
+        0.4275
+      ],
+      "specificity_95ci": [
+        0.9948,
+        0.9959
+      ]
+    },
+    {
+      "method": "New likelihood engine (review or lock)",
+      "samples": 72213,
+      "swaps": 2156,
+      "sensitivity": 0.5255,
+      "specificity": 0.9958,
+      "false_alarm_rate": 0.0042,
+      "auroc": 0.9756,
+      "real_world_ppv": 0.0584,
+      "false_alarms_per_10000_samples": 42.4,
+      "swaps_caught_per_10000_samples": 2.63,
+      "sensitivity_95ci": [
+        0.504,
+        0.5466
+      ],
+      "specificity_95ci": [
+        0.9953,
+        0.9963
+      ]
+    },
+    {
+      "method": "New likelihood engine, hard-lock only",
+      "samples": 72213,
+      "swaps": 2156,
+      "sensitivity": 0.3432,
+      "specificity": 0.9987,
+      "false_alarm_rate": 0.0013,
+      "auroc": 0.9756,
+      "real_world_ppv": 0.1191,
+      "false_alarms_per_10000_samples": 12.7,
+      "swaps_caught_per_10000_samples": 1.72,
+      "sensitivity_95ci": [
+        0.3213,
+        0.3629
+      ],
+      "specificity_95ci": [
+        0.9985,
+        0.999
+      ]
+    },
+    {
+      "method": "Likelihood engine + ML second opinion",
+      "samples": 72213,
+      "swaps": 2156,
+      "sensitivity": 0.8966,
+      "specificity": 0.9893,
+      "false_alarm_rate": 0.0107,
+      "auroc": 0.9914,
+      "real_world_ppv": 0.0401,
+      "false_alarms_per_10000_samples": 107.4,
+      "swaps_caught_per_10000_samples": 4.48,
+      "sensitivity_95ci": [
+        0.8839,
+        0.9093
+      ],
+      "specificity_95ci": [
+        0.9885,
+        0.99
+      ]
+    }
+  ],
+  "engine_alone_full_budget": {
+    "flag_log10_lr": 2.613,
+    "method": "Engine with the whole review budget",
+    "samples": 72213,
+    "swaps": 2156,
+    "sensitivity": 0.6452,
+    "specificity": 0.9901,
+    "false_alarm_rate": 0.0099,
+    "auroc": 0.9756,
+    "real_world_ppv": 0.0317,
+    "false_alarms_per_10000_samples": 98.6,
+    "swaps_caught_per_10000_samples": 3.23,
+    "sensitivity_95ci": [
+      0.6227,
+      0.6657
+    ],
+    "specificity_95ci": [
+      0.9894,
+      0.9908
+    ]
+  },
+  "second_opinion_auroc": 0.993,
+  "model_comparison": [
+    {
+      "model": "Boosted trees, small (300 trees, 15 leaves)",
+      "validation_sensitivity": 0.8932,
+      "validation_false_alarm_rate": 0.01,
+      "engine_share_of_budget": 0.43,
+      "chosen": false
+    },
+    {
+      "model": "Boosted trees, medium (600 trees, 15 leaves)",
+      "validation_sensitivity": 0.8923,
+      "validation_false_alarm_rate": 0.01,
+      "engine_share_of_budget": 0.43,
+      "chosen": false
+    },
+    {
+      "model": "Boosted trees, large (400 trees, 31 leaves)",
+      "validation_sensitivity": 0.8996,
+      "validation_false_alarm_rate": 0.01,
+      "engine_share_of_budget": 0.43,
+      "chosen": true
+    },
+    {
+      "model": "Extra trees",
+      "validation_sensitivity": 0.8794,
+      "validation_false_alarm_rate": 0.01,
+      "engine_share_of_budget": 0.43,
+      "chosen": false
+    },
+    {
+      "model": "Logistic regression",
+      "validation_sensitivity": 0.763,
+      "validation_false_alarm_rate": 0.01,
+      "engine_share_of_budget": 0.43,
+      "chosen": false
+    },
+    {
+      "model": "Average of the tree models",
+      "validation_sensitivity": 0.8959,
+      "validation_false_alarm_rate": 0.01,
+      "engine_share_of_budget": 0.43,
+      "chosen": false
+    }
+  ],
+  "engine_by_group": {
+    "event_not_recorded": {
+      "samples": 5255,
+      "false_alarms": 64,
+      "rate": 0.0122,
+      "rate_95ci": [
+        0.0095,
+        0.0155
+      ]
+    },
+    "event_recorded": {
+      "samples": 8378,
+      "false_alarms": 155,
+      "rate": 0.0185,
+      "rate_95ci": [
+        0.0158,
+        0.0216
+      ]
+    },
+    "no_event": {
+      "samples": 56424,
+      "false_alarms": 78,
+      "rate": 0.0014,
+      "rate_95ci": [
+        0.0011,
+        0.0017
+      ]
+    },
+    "swap_opposite_sex": {
+      "samples": 1073,
+      "caught": 564,
+      "rate": 0.5256,
+      "rate_95ci": [
+        0.4957,
+        0.5554
+      ]
+    },
+    "swap_same_sex": {
+      "samples": 1083,
+      "caught": 569,
+      "rate": 0.5254,
+      "rate_95ci": [
+        0.4956,
+        0.555
+      ]
+    },
+    "history_1_sample": {
+      "swaps": 356,
+      "caught": 148,
+      "sensitivity": 0.4157,
+      "sensitivity_95ci": [
+        0.3657,
+        0.4676
+      ],
+      "genuine": 11964,
+      "false_alarms": 50,
+      "false_alarm_rate": 0.0042,
+      "false_alarm_rate_95ci": [
+        0.0032,
+        0.0055
+      ]
+    },
+    "history_2_samples": {
+      "swaps": 341,
+      "caught": 185,
+      "sensitivity": 0.5425,
+      "sensitivity_95ci": [
+        0.4895,
+        0.5946
+      ],
+      "genuine": 10852,
+      "false_alarms": 51,
+      "false_alarm_rate": 0.0047,
+      "false_alarm_rate_95ci": [
+        0.0036,
+        0.0062
+      ]
+    },
+    "history_3plus_samples": {
+      "swaps": 1459,
+      "caught": 800,
+      "sensitivity": 0.5483,
+      "sensitivity_95ci": [
+        0.5227,
+        0.5737
+      ],
+      "genuine": 47241,
+      "false_alarms": 196,
+      "false_alarm_rate": 0.0041,
+      "false_alarm_rate_95ci": [
+        0.0036,
+        0.0048
+      ]
+    },
+    "history_3_to_5_samples": {
+      "swaps": 777,
+      "caught": 427,
+      "sensitivity": 0.5495,
+      "sensitivity_95ci": [
+        0.5144,
+        0.5842
+      ],
+      "genuine": 25894,
+      "false_alarms": 113,
+      "false_alarm_rate": 0.0044,
+      "false_alarm_rate_95ci": [
+        0.0036,
+        0.0052
+      ]
+    },
+    "history_6plus_samples": {
+      "swaps": 682,
+      "caught": 373,
+      "sensitivity": 0.5469,
+      "sensitivity_95ci": [
+        0.5094,
+        0.5839
+      ],
+      "genuine": 21347,
+      "false_alarms": 83,
+      "false_alarm_rate": 0.0039,
+      "false_alarm_rate_95ci": [
+        0.0031,
+        0.0048
+      ]
+    },
+    "children": {
+      "swaps": 226,
+      "caught": 99,
+      "sensitivity": 0.4381,
+      "sensitivity_95ci": [
+        0.3749,
+        0.5032
+      ],
+      "genuine": 7325,
+      "false_alarms": 11,
+      "false_alarm_rate": 0.0015,
+      "false_alarm_rate_95ci": [
+        0.0008,
+        0.0027
+      ]
+    },
+    "adults": {
+      "swaps": 1930,
+      "caught": 1034,
+      "sensitivity": 0.5358,
+      "sensitivity_95ci": [
+        0.5135,
+        0.5579
+      ],
+      "genuine": 62732,
+      "false_alarms": 286,
+      "false_alarm_rate": 0.0046,
+      "false_alarm_rate_95ci": [
+        0.0041,
+        0.0051
+      ]
+    },
+    "event_on_record": {
+      "swaps": 255,
+      "caught": 125,
+      "sensitivity": 0.4902,
+      "sensitivity_95ci": [
+        0.4294,
+        0.5512
+      ],
+      "genuine": 8378,
+      "false_alarms": 155,
+      "false_alarm_rate": 0.0185,
+      "false_alarm_rate_95ci": [
+        0.0158,
+        0.0216
+      ]
+    },
+    "no_event_on_record": {
+      "swaps": 1901,
+      "caught": 1008,
+      "sensitivity": 0.5302,
+      "sensitivity_95ci": [
+        0.5078,
+        0.5526
+      ],
+      "genuine": 61679,
+      "false_alarms": 142,
+      "false_alarm_rate": 0.0023,
+      "false_alarm_rate_95ci": [
+        0.002,
+        0.0027
+      ]
+    }
+  },
+  "combined_by_group": {
+    "event_not_recorded": {
+      "samples": 5255,
+      "false_alarms": 230,
+      "rate": 0.0438,
+      "rate_95ci": [
+        0.0386,
+        0.0496
+      ]
+    },
+    "event_recorded": {
+      "samples": 8378,
+      "false_alarms": 216,
+      "rate": 0.0258,
+      "rate_95ci": [
+        0.0226,
+        0.0294
+      ]
+    },
+    "no_event": {
+      "samples": 56424,
+      "false_alarms": 307,
+      "rate": 0.0054,
+      "rate_95ci": [
+        0.0049,
+        0.0061
+      ]
+    },
+    "swap_opposite_sex": {
+      "samples": 1073,
+      "caught": 967,
+      "rate": 0.9012,
+      "rate_95ci": [
+        0.8819,
+        0.9177
+      ]
+    },
+    "swap_same_sex": {
+      "samples": 1083,
+      "caught": 966,
+      "rate": 0.892,
+      "rate_95ci": [
+        0.8721,
+        0.9091
+      ]
+    },
+    "history_1_sample": {
+      "swaps": 356,
+      "caught": 294,
+      "sensitivity": 0.8258,
+      "sensitivity_95ci": [
+        0.783,
+        0.8617
+      ],
+      "genuine": 11964,
+      "false_alarms": 167,
+      "false_alarm_rate": 0.014,
+      "false_alarm_rate_95ci": [
+        0.012,
+        0.0162
+      ]
+    },
+    "history_2_samples": {
+      "swaps": 341,
+      "caught": 301,
+      "sensitivity": 0.8827,
+      "sensitivity_95ci": [
+        0.8442,
+        0.9127
+      ],
+      "genuine": 10852,
+      "false_alarms": 133,
+      "false_alarm_rate": 0.0123,
+      "false_alarm_rate_95ci": [
+        0.0104,
+        0.0145
+      ]
+    },
+    "history_3plus_samples": {
+      "swaps": 1459,
+      "caught": 1338,
+      "sensitivity": 0.9171,
+      "sensitivity_95ci": [
+        0.9018,
+        0.9301
+      ],
+      "genuine": 47241,
+      "false_alarms": 453,
+      "false_alarm_rate": 0.0096,
+      "false_alarm_rate_95ci": [
+        0.0087,
+        0.0105
+      ]
+    },
+    "history_3_to_5_samples": {
+      "swaps": 777,
+      "caught": 715,
+      "sensitivity": 0.9202,
+      "sensitivity_95ci": [
+        0.899,
+        0.9373
+      ],
+      "genuine": 25894,
+      "false_alarms": 259,
+      "false_alarm_rate": 0.01,
+      "false_alarm_rate_95ci": [
+        0.0089,
+        0.0113
+      ]
+    },
+    "history_6plus_samples": {
+      "swaps": 682,
+      "caught": 623,
+      "sensitivity": 0.9135,
+      "sensitivity_95ci": [
+        0.89,
+        0.9323
+      ],
+      "genuine": 21347,
+      "false_alarms": 194,
+      "false_alarm_rate": 0.0091,
+      "false_alarm_rate_95ci": [
+        0.0079,
+        0.0105
+      ]
+    },
+    "children": {
+      "swaps": 226,
+      "caught": 200,
+      "sensitivity": 0.885,
+      "sensitivity_95ci": [
+        0.8368,
+        0.9203
+      ],
+      "genuine": 7325,
+      "false_alarms": 35,
+      "false_alarm_rate": 0.0048,
+      "false_alarm_rate_95ci": [
+        0.0034,
+        0.0066
+      ]
+    },
+    "adults": {
+      "swaps": 1930,
+      "caught": 1733,
+      "sensitivity": 0.8979,
+      "sensitivity_95ci": [
+        0.8836,
+        0.9107
+      ],
+      "genuine": 62732,
+      "false_alarms": 718,
+      "false_alarm_rate": 0.0114,
+      "false_alarm_rate_95ci": [
+        0.0106,
+        0.0123
+      ]
+    },
+    "event_on_record": {
+      "swaps": 255,
+      "caught": 225,
+      "sensitivity": 0.8824,
+      "sensitivity_95ci": [
+        0.837,
+        0.9163
+      ],
+      "genuine": 8378,
+      "false_alarms": 216,
+      "false_alarm_rate": 0.0258,
+      "false_alarm_rate_95ci": [
+        0.0226,
+        0.0294
+      ]
+    },
+    "no_event_on_record": {
+      "swaps": 1901,
+      "caught": 1708,
+      "sensitivity": 0.8985,
+      "sensitivity_95ci": [
+        0.8841,
+        0.9113
+      ],
+      "genuine": 61679,
+      "false_alarms": 537,
+      "false_alarm_rate": 0.0087,
+      "false_alarm_rate_95ci": [
+        0.008,
+        0.0095
+      ]
+    }
+  },
+  "calibration": {
+    "second_opinion": {
+      "note": "The model's score is a chance for a group of samples where 3% are swaps, as in the simulation. In real life swaps are far rarer, so the real chance is much lower than the score.",
+      "swap_share": 0.029856,
+      "brier_score": 0.006169,
+      "brier_score_if_always_the_average": 0.028965,
+      "brier_skill": 0.787,
+      "expected_calibration_error": 0.001951,
+      "table": [
+        {
+          "from": 0,
+          "to": 0.001,
+          "samples": 51888,
+          "swaps": 12,
+          "predicted": 0.000191,
+          "observed": 0.000231
+        },
+        {
+          "from": 0.001,
+          "to": 0.01,
+          "samples": 13122,
+          "swaps": 35,
+          "predicted": 0.003332,
+          "observed": 0.002667
+        },
+        {
+          "from": 0.01,
+          "to": 0.05,
+          "samples": 3406,
+          "swaps": 65,
+          "predicted": 0.021684,
+          "observed": 0.019084
+        },
+        {
+          "from": 0.05,
+          "to": 0.1,
+          "samples": 723,
+          "swaps": 45,
+          "predicted": 0.071338,
+          "observed": 0.062241
+        },
+        {
+          "from": 0.1,
+          "to": 0.25,
+          "samples": 635,
+          "swaps": 78,
+          "predicted": 0.157801,
+          "observed": 0.122835
+        },
+        {
+          "from": 0.25,
+          "to": 0.5,
+          "samples": 421,
+          "swaps": 123,
+          "predicted": 0.354243,
+          "observed": 0.292162
+        },
+        {
+          "from": 0.5,
+          "to": 0.75,
+          "samples": 261,
+          "swaps": 122,
+          "predicted": 0.629882,
+          "observed": 0.467433
+        },
+        {
+          "from": 0.75,
+          "to": 0.9,
+          "samples": 225,
+          "swaps": 168,
+          "predicted": 0.832323,
+          "observed": 0.746667
+        },
+        {
+          "from": 0.9,
+          "to": 0.99,
+          "samples": 537,
+          "swaps": 514,
+          "predicted": 0.963013,
+          "observed": 0.957169
+        },
+        {
+          "from": 0.99,
+          "to": 1,
+          "samples": 995,
+          "swaps": 994,
+          "predicted": 0.997515,
+          "observed": 0.998995
+        }
+      ]
+    },
+    "engine": {
+      "note": "The engine's chance of wrong blood in tube. Samples are weighted so that swaps are as rare as in real life (0.05%).",
+      "swap_share": 0.0005,
+      "brier_score": 0.005496,
+      "brier_score_if_always_the_average": 0.0005,
+      "brier_skill": -9.9974,
+      "expected_calibration_error": 0.00719,
+      "table": [
+        {
+          "from": 0,
+          "to": 0.0001,
+          "samples": 61703,
+          "swaps": 91,
+          "predicted": 5e-06,
+          "observed": 2.4e-05
+        },
+        {
+          "from": 0.0001,
+          "to": 0.001,
+          "samples": 4746,
+          "swaps": 130,
+          "predicted": 0.00035,
+          "observed": 0.000458
+        },
+        {
+          "from": 0.001,
+          "to": 0.01,
+          "samples": 2357,
+          "swaps": 240,
+          "predicted": 0.003351,
+          "observed": 0.001839
+        },
+        {
+          "from": 0.01,
+          "to": 0.1,
+          "samples": 1138,
+          "swaps": 254,
+          "predicted": 0.033745,
+          "observed": 0.004649
+        },
+        {
+          "from": 0.1,
+          "to": 0.5,
+          "samples": 580,
+          "swaps": 181,
+          "predicted": 0.251376,
+          "observed": 0.00732
+        },
+        {
+          "from": 0.5,
+          "to": 0.9,
+          "samples": 326,
+          "swaps": 166,
+          "predicted": 0.702509,
+          "observed": 0.016585
+        },
+        {
+          "from": 0.9,
+          "to": 0.99,
+          "samples": 263,
+          "swaps": 151,
+          "predicted": 0.954754,
+          "observed": 0.021445
+        },
+        {
+          "from": 0.99,
+          "to": 1,
+          "samples": 1100,
+          "swaps": 943,
+          "predicted": 0.998648,
+          "observed": 0.08895
+        }
+      ]
+    },
+    "engine_corrected": {
+      "note": "The same evidence, turned into a chance with one extra step that was fitted on the validation patients: 1 / (1 + exp(-(-7.2467 + 0.5296 x log10 ratio))). This is only part of the study. The app does not show it.",
+      "intercept": -7.2467,
+      "slope": 0.5296,
+      "swap_share": 0.0005,
+      "brier_score": 0.000469,
+      "brier_score_if_always_the_average": 0.0005,
+      "brier_skill": 0.0612,
+      "expected_calibration_error": 0.000348,
+      "table": [
+        {
+          "from": 0,
+          "to": 0.0001,
+          "samples": 22935,
+          "swaps": 4,
+          "predicted": 5.9e-05,
+          "observed": 3e-06
+        },
+        {
+          "from": 0.0001,
+          "to": 0.001,
+          "samples": 44512,
+          "swaps": 286,
+          "predicted": 0.00027,
+          "observed": 0.000105
+        },
+        {
+          "from": 0.001,
+          "to": 0.01,
+          "samples": 3596,
+          "swaps": 875,
+          "predicted": 0.002139,
+          "observed": 0.0052
+        },
+        {
+          "from": 0.01,
+          "to": 0.1,
+          "samples": 626,
+          "swaps": 472,
+          "predicted": 0.028044,
+          "observed": 0.047457
+        },
+        {
+          "from": 0.1,
+          "to": 0.5,
+          "samples": 239,
+          "swaps": 220,
+          "predicted": 0.25406,
+          "observed": 0.158403
+        },
+        {
+          "from": 0.5,
+          "to": 0.9,
+          "samples": 305,
+          "swaps": 299,
+          "predicted": 0.645657,
+          "observed": 0.447528
+        }
+      ]
+    }
+  },
+  "robustness": {
+    "note": "Same model and same limits as in the main test. Nothing was tuned again.",
+    "patients_per_check": 6000,
+    "new_seeds": [
+      {
+        "seed": 9107,
+        "samples": 36478,
+        "swaps": 1089,
+        "sensitivity": 0.8825,
+        "sensitivity_95ci": [
+          0.8632,
+          0.8996
+        ],
+        "false_alarm_rate": 0.0109,
+        "specificity_95ci": [
+          0.9879,
+          0.9901
+        ],
+        "auroc": 0.9916,
+        "real_world_ppv": 0.0388,
+        "classic_check_sensitivity": 0.7897,
+        "classic_check_false_alarm_rate": 0.1239
+      },
+      {
+        "seed": 9108,
+        "samples": 35891,
+        "swaps": 1112,
+        "sensitivity": 0.8957,
+        "sensitivity_95ci": [
+          0.8779,
+          0.9129
+        ],
+        "false_alarm_rate": 0.0104,
+        "specificity_95ci": [
+          0.9886,
+          0.9907
+        ],
+        "auroc": 0.9923,
+        "real_world_ppv": 0.0414,
+        "classic_check_sensitivity": 0.8013,
+        "classic_check_false_alarm_rate": 0.122
+      },
+      {
+        "seed": 9109,
+        "samples": 35930,
+        "swaps": 1101,
+        "sensitivity": 0.8692,
+        "sensitivity_95ci": [
+          0.8481,
+          0.8895
+        ],
+        "false_alarm_rate": 0.0112,
+        "specificity_95ci": [
+          0.9876,
+          0.9899
+        ],
+        "auroc": 0.9902,
+        "real_world_ppv": 0.0373,
+        "classic_check_sensitivity": 0.7502,
+        "classic_check_false_alarm_rate": 0.1191
+      },
+      {
+        "seed": 9110,
+        "samples": 35925,
+        "swaps": 1001,
+        "sensitivity": 0.8891,
+        "sensitivity_95ci": [
+          0.8687,
+          0.9086
+        ],
+        "false_alarm_rate": 0.0117,
+        "specificity_95ci": [
+          0.9871,
+          0.9893
+        ],
+        "auroc": 0.9916,
+        "real_world_ppv": 0.0365,
+        "classic_check_sensitivity": 0.7692,
+        "classic_check_false_alarm_rate": 0.1243
+      },
+      {
+        "seed": 9111,
+        "samples": 36236,
+        "swaps": 1082,
+        "sensitivity": 0.8743,
+        "sensitivity_95ci": [
+          0.8529,
+          0.8937
+        ],
+        "false_alarm_rate": 0.0098,
+        "specificity_95ci": [
+          0.9892,
+          0.9912
+        ],
+        "auroc": 0.9908,
+        "real_world_ppv": 0.0428,
+        "classic_check_sensitivity": 0.7671,
+        "classic_check_false_alarm_rate": 0.121
+      }
+    ],
+    "shifted_worlds": [
+      {
+        "name": "more_noise",
+        "description": "Analyser and day-to-day noise 1.5 times larger",
+        "samples": 35880,
+        "swaps": 1099,
+        "sensitivity": 0.8799,
+        "sensitivity_95ci": [
+          0.8611,
+          0.8972
+        ],
+        "false_alarm_rate": 0.0455,
+        "specificity_95ci": [
+          0.9524,
+          0.9567
+        ],
+        "auroc": 0.974,
+        "real_world_ppv": 0.0096,
+        "classic_check_sensitivity": 0.7716,
+        "classic_check_false_alarm_rate": 0.2265
+      },
+      {
+        "name": "more_unrecorded_events",
+        "description": "Clinical events happen twice as often and are left out of the record twice as often",
+        "samples": 35622,
+        "swaps": 1116,
+        "sensitivity": 0.8898,
+        "sensitivity_95ci": [
+          0.8717,
+          0.9083
+        ],
+        "false_alarm_rate": 0.0207,
+        "specificity_95ci": [
+          0.9778,
+          0.9807
+        ],
+        "auroc": 0.9867,
+        "real_world_ppv": 0.0211,
+        "classic_check_sensitivity": 0.7867,
+        "classic_check_false_alarm_rate": 0.1789
+      },
+      {
+        "name": "different_patient_mix",
+        "description": "30 % children, 35 % male, chronic conditions twice as common",
+        "samples": 36328,
+        "swaps": 1084,
+        "sensitivity": 0.9013,
+        "sensitivity_95ci": [
+          0.8836,
+          0.9197
+        ],
+        "false_alarm_rate": 0.0086,
+        "specificity_95ci": [
+          0.9903,
+          0.9923
+        ],
+        "auroc": 0.9931,
+        "real_world_ppv": 0.0497,
+        "classic_check_sensitivity": 0.8044,
+        "classic_check_false_alarm_rate": 0.1176
+      },
+      {
+        "name": "more_missing_values",
+        "description": "Three times as many missing values",
+        "samples": 35630,
+        "swaps": 1042,
+        "sensitivity": 0.8503,
+        "sensitivity_95ci": [
+          0.8284,
+          0.8734
+        ],
+        "false_alarm_rate": 0.0114,
+        "specificity_95ci": [
+          0.9875,
+          0.9897
+        ],
+        "auroc": 0.9869,
+        "real_world_ppv": 0.036,
+        "classic_check_sensitivity": 0.6804,
+        "classic_check_false_alarm_rate": 0.0999
+      },
+      {
+        "name": "longer_gaps",
+        "description": "Four times as long between samples",
+        "samples": 35966,
+        "swaps": 1060,
+        "sensitivity": 0.9,
+        "sensitivity_95ci": [
+          0.8805,
+          0.9187
+        ],
+        "false_alarm_rate": 0.0125,
+        "specificity_95ci": [
+          0.9863,
+          0.9887
+        ],
+        "auroc": 0.9928,
+        "real_world_ppv": 0.0349,
+        "classic_check_sensitivity": 0.7802,
+        "classic_check_false_alarm_rate": 0.1313
+      },
+      {
+        "name": "only_same_sex_swaps",
+        "description": "Every swap is between two patients of the same sex",
+        "samples": 36056,
+        "swaps": 1129,
+        "sensitivity": 0.8857,
+        "sensitivity_95ci": [
+          0.8658,
+          0.9041
+        ],
+        "false_alarm_rate": 0.01,
+        "specificity_95ci": [
+          0.9889,
+          0.991
+        ],
+        "auroc": 0.9914,
+        "real_world_ppv": 0.0423,
+        "classic_check_sensitivity": 0.7449,
+        "classic_check_false_alarm_rate": 0.1199
+      },
+      {
+        "name": "donors_never_ill",
+        "description": "The donor of a swapped tube never has a clinical event (the setting used before)",
+        "samples": 35885,
+        "swaps": 1141,
+        "sensitivity": 0.8852,
+        "sensitivity_95ci": [
+          0.8657,
+          0.9035
+        ],
+        "false_alarm_rate": 0.0105,
+        "specificity_95ci": [
+          0.9884,
+          0.9906
+        ],
+        "auroc": 0.992,
+        "real_world_ppv": 0.0404,
+        "classic_check_sensitivity": 0.7748,
+        "classic_check_false_alarm_rate": 0.1211
+      },
+      {
+        "name": "everything_a_bit_worse",
+        "description": "Noise 1.25x, events 1.5x and less often recorded, missing values 2x, gaps 2x, 20 % children, chronic conditions 1.5x",
+        "samples": 35907,
+        "swaps": 1058,
+        "sensitivity": 0.8866,
+        "sensitivity_95ci": [
+          0.869,
+          0.9062
+        ],
+        "false_alarm_rate": 0.0281,
+        "specificity_95ci": [
+          0.97,
+          0.9736
+        ],
+        "auroc": 0.9816,
+        "real_world_ppv": 0.0156,
+        "classic_check_sensitivity": 0.7372,
+        "classic_check_false_alarm_rate": 0.178
+      }
+    ],
+    "worst_case": {
+      "fewest_swaps_caught": {
+        "name": "more_missing_values",
+        "description": "Three times as many missing values",
+        "sensitivity": 0.8503,
+        "false_alarm_rate": 0.0114
+      },
+      "most_false_alarms": {
+        "name": "more_noise",
+        "description": "Analyser and day-to-day noise 1.5 times larger",
+        "sensitivity": 0.8799,
+        "false_alarm_rate": 0.0455
+      }
+    }
+  },
+  "first_sample_note": "A patient's very first sample cannot be checked against history. HemaTrust marks it BASELINE_ESTABLISHING and, before transfusion, asks for a second independent sample (the two-sample rule)."
+}

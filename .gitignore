@@ -1,0 +1,56 @@
+# Secrets: every .env file stays on your computer.
+# The exceptions hold no secrets (.env.demo only switches on demo mode).
+.env
+.env.*
+!.env.example
+!frontend/.env.demo
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Local databases
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite3
+
+# Generated practice data (make it with: python -m ml.synthetic_data.cli generate)
+ml/generated/*.json
+ml/generated/*.csv
+!ml/generated/.gitkeep
+
+# Node, website build and compiled contract
+node_modules/
+frontend/dist/
+# Made by frontend/scripts/build-reader.mjs
+frontend/public/reader/
+*.tsbuildinfo
+blockchain/artifacts/
+blockchain/cache/
+blockchain/typechain-types/
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

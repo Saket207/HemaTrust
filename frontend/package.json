@@ -1,0 +1,42 @@
+{
+  "name": "hematrust-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "reader": "node scripts/build-reader.mjs",
+    "predev": "npm run reader",
+    "predev:demo": "npm run reader",
+    "prebuild": "npm run reader",
+    "prebuild:demo": "npm run reader",
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "dev:demo": "vite --mode demo --port 3000",
+    "build": "tsc -b && vite build",
+    "build:demo": "tsc -b && vite build --mode demo",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "ethers": "^6.17.0",
+    "framer-motion": "^15.0.3",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.16.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tesseract.js": "^7.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.1"
+  }
+}

@@ -1,0 +1,11 @@
+.fx-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fx-count { position: relative; display: inline-block; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fx-count-size { visibility: hidden; }
+.fx-count-face { position: absolute; inset: 0; text-align: inherit; }
+.fx-stamp, .fx-stamp-ink { display: inline-block; }
+.fx-stamp-ink { transform-origin: 50% 50%; }
+.fx-lines { position: relative; white-space: pre-line; }
+/* Room for descenders inside the mask, taken back by the margin */
+.fx-word { display: inline-block; overflow: clip; padding: 0.12em 0.04em 0.22em; margin: -0.12em -0.04em -0.22em; vertical-align: baseline; }
+.fx-word > span { display: inline-block; transform: translateY(125%); transition: transform 900ms var(--ease); }
+.is-seen .fx-word > span { transform: none; }

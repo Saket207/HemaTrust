@@ -1,0 +1,77 @@
+/* Stamps, fingerprints and paper forms shared by the audit pages. */
+
+.b-tone-note { --tone: var(--text-secondary); --tone-bg: var(--bg-subtle); }
+
+.b-small { font-size: 1rem; color: var(--text-muted); }
+.b-small code { font-family: var(--font-label); overflow-wrap: anywhere; }
+
+.b-copy {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0 0.65rem; border: 1px solid transparent;
+  border-radius: var(--radius); background: none; color: var(--blood); font-weight: 700; cursor: pointer;
+}
+.b-copy:hover { border-color: var(--line-strong); background: var(--bg-card-elevated); }
+
+/* A fingerprint drawn as a barcode */
+.b-strip { margin: 0; --bar: var(--ink); }
+.b-strip-match { --bar: var(--safe); }
+.b-strip figcaption { font: 700 1rem/1.35 var(--font-body); margin-bottom: 0.4rem; }
+.b-strip svg {
+  display: block; width: 100%; height: 58px; padding: 6px 8px 0; background: #FFFBF2;
+  border: 1px solid var(--line-strong); border-bottom: 0; fill: var(--bar);
+}
+.b-strip .b-bar-changed { fill: var(--blood); }
+.b-strip code {
+  display: flex; flex-wrap: wrap; gap: 0.1rem 0.7rem; padding: 0.45rem 0.6rem; background: #FFFBF2; border: 1px solid var(--line-strong);
+  font: 400 0.9375rem/1.4 var(--font-label); color: var(--ink);
+}
+
+.b-proof-panel { display: grid; gap: 0.85rem; }
+.b-proof-panel p { margin: 0; }
+.b-proof-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.b-proof-panel-head h3 { font-size: 1.35rem; display: flex; align-items: center; gap: 0.4rem; }
+
+.b-form { display: grid; gap: 1.1rem; }
+.b-form > * { min-width: 0; }
+.b-form p { margin: 0; }
+
+.b-wait { display: flex; align-items: center; gap: 0.75rem; min-height: 8rem; justify-content: center; font-weight: 700; }
+.b-wait svg { animation: b-spin 1.2s linear infinite; }
+@keyframes b-spin { to { transform: rotate(360deg); } }
+
+.b-note { display: flex; gap: 0.6rem; margin: 0; padding: 0.8rem 1rem; border: 1px solid; border-radius: var(--radius); overflow-wrap: anywhere; }
+.b-note svg { flex: none; margin-top: 0.15rem; }
+.b-note-locked { color: var(--risk-hardlock); background: var(--risk-hardlock-bg); }
+.b-note-review { color: var(--plasma-ink); background: var(--risk-review-bg); }
+.b-note-safe { color: var(--safe-ink); background: var(--risk-proceed-bg); }
+
+.b-verdict { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border: 3px double; border-radius: var(--radius); }
+.b-verdict svg { flex: none; }
+.b-verdict strong { display: block; font: 400 1.6rem/1.15 var(--font-display); }
+.b-verdict-match { color: var(--safe-ink); background: var(--risk-proceed-bg); }
+.b-verdict-broken { color: var(--risk-hardlock); background: var(--risk-hardlock-bg); }
+.b-strips { display: grid; gap: 1rem; }
+@media (min-width: 720px) { .b-strips { grid-template-columns: 1fr 1fr; } }
+
+.b-demo-change { display: grid; justify-items: start; gap: 0.5rem; padding: 1rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+
+.b-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.b-steps li { display: flex; align-items: center; gap: 0.75rem; color: var(--text-muted); }
+.b-steps span { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid currentColor; border-radius: 50%; font: 700 0.9375rem/1 var(--font-label); }
+.b-steps .is-done { color: var(--safe-ink); }
+.b-steps .is-now { color: var(--ink); font-weight: 700; }
+.b-steps .is-now span { background: var(--blood); border-color: var(--blood); color: var(--on-dark); }
+
+.b-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.9rem 1.5rem; margin: 0; }
+.b-facts > div { min-width: 0; }
+.b-facts .b-wide { grid-column: 1 / -1; }
+.b-facts dt { font: 700 0.9375rem/1.3 var(--font-label); color: var(--text-muted); margin-bottom: 0.15rem; }
+.b-facts dd { margin: 0; }
+.b-facts code { font: 400 1rem/1.45 var(--font-label); overflow-wrap: anywhere; }
+
+@media (max-width: 480px) { .b-facts { grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; } }
+
+.b-receipt { padding: 1.25rem; background: #FFFBF2; border: 1px solid var(--line-strong); }
+.b-receipt h3 { margin: 1.4rem 0 0.9rem; padding-top: 1.1rem; border-top: 1px dashed var(--line-strong); font-size: 1.3rem; }
+
+.b-details summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--blood); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.b-details pre { margin: 0.5rem 0 0; padding: 0.9rem; max-height: 260px; overflow: auto; background: var(--paper-2); font: 400 0.9375rem/1.45 var(--font-label); }

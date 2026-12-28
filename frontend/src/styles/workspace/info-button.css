@@ -1,0 +1,12 @@
+.wk-i {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; flex: none;
+  min-width: 26px; min-height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-soft);
+  cursor: pointer; vertical-align: middle; transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+.wk-i::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.wk-i:hover { color: var(--blood); background: rgba(179, 18, 31, 0.1); }
+.wk-i-pill {
+  min-height: 36px; padding: 0.25rem 0.7rem; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  color: var(--ink); font: 700 0.9375rem/1.2 var(--font-body);
+}
+.wk-i-pill::after { width: 100%; }

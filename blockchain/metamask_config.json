@@ -1,0 +1,41 @@
+{
+  "networks": {
+    "hardhat_local": {
+      "chainId": "0x7a69",
+      "chainIdDecimal": 31337,
+      "chainName": "Hardhat Local Node",
+      "rpcUrls": ["http://127.0.0.1:8545"],
+      "nativeCurrency": {
+        "name": "Ethereum",
+        "symbol": "ETH",
+        "decimals": 18
+      },
+      "blockExplorerUrls": []
+    },
+    "polygon_amoy": {
+      "chainId": "0x13882",
+      "chainIdDecimal": 80002,
+      "chainName": "Polygon Amoy Testnet",
+      "rpcUrls": [
+        "https://rpc-amoy.polygon.technology",
+        "https://polygon-amoy-bor-rpc.publicnode.com"
+      ],
+      "nativeCurrency": {
+        "name": "POL",
+        "symbol": "POL",
+        "decimals": 18
+      },
+      "blockExplorerUrls": ["https://amoy.polygonscan.com/"]
+    }
+  },
+  "faucets": {
+    "polygon_amoy": "https://faucet.polygon.technology/"
+  },
+  "roles": {
+    "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "SYSTEM_ROLE": "0x5719df9ef2c4678b547f89e4f5ae410dbf400fc51cf3ded434c55f6adea2c43f",
+    "PATHOLOGIST_ROLE": "0x9788f0b2e861eb282f881bdd708c8ff4bdc561ed04afcc328edc5dc328cb396b",
+    "LAB_TECHNICIAN_ROLE": "0xe0ba82ae631d11cb3af9aebc5f150cb5acd405dc0ff30875411359360662eb4e",
+    "AUDITOR_ROLE": "0x59a1c48e5837ad7a7f3dcedcbe129bf3249ec4fbf651fd4f5e2600ead39fe2f5"
+  }
+}

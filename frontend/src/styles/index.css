@@ -1,0 +1,77 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+* { min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+/* Paper grain: one fixed layer over the whole page, like cheap printing stock */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 9000; pointer-events: none; opacity: 0.16; will-change: transform;
+  /* A ready-made picture. Drawing the grain live, or blending it, makes every scroll step slow. */
+  background: url("./grain.png") 0 0 / 128px;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+h4, h5, h6 { margin: 0; }
+p { text-wrap: pretty; }
+img, video, canvas { max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+a { color: var(--blood); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--blood); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--blood); color: var(--on-dark); }
+.mono { font-family: var(--font-label); font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ht-page { width: 100%; max-width: var(--max); margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 4rem; }
+.ht-loading { min-height: 100vh; display: grid; place-items: center; font-family: var(--font-label); }
+
+.ht-card {
+  background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: 1.25rem; box-shadow: var(--shadow-print);
+}
+.ht-card-interactive { cursor: pointer; transition: transform var(--transition-fast); }
+.ht-card-interactive:hover { transform: translate(-2px, -2px); }
+
+.ht-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1.1rem;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-3); color: var(--ink);
+  font: 700 1rem/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+  box-shadow: 3px 3px 0 rgba(34, 19, 20, 0.2); transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+.ht-btn:hover { transform: translate(-1px, -1px); background: #FFF9EE; }
+.ht-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.ht-btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+.ht-btn-primary { background: var(--blood); border-color: var(--blood-deep); color: #FFF6EA; }
+.ht-btn-primary:hover { background: var(--primary-hover); }
+.ht-btn-danger { background: var(--blood-deep); border-color: var(--night); color: #FFF6EA; }
+.ht-btn-danger:hover { background: #540912; }
+.ht-btn-secondary { background: var(--paper-3); }
+.ht-btn-blockchain { background: var(--cap-ink); border-color: #362A62; color: #FFF6EA; }
+.ht-btn-blockchain:hover { background: #45377A; }
+
+.ht-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.2rem 0.55rem; border: 1px solid currentColor;
+  border-radius: 2px; font: 700 0.875rem/1.3 var(--font-label); white-space: nowrap;
+}
+.badge-hardlock { color: var(--risk-hardlock); background: var(--risk-hardlock-bg); }
+.badge-review { color: var(--risk-review); background: var(--risk-review-bg); }
+.badge-proceed { color: var(--risk-proceed); background: var(--risk-proceed-bg); }
+.badge-establishing, .badge-sparse, .badge-blockchain { color: var(--cap-ink); background: var(--state-sparse-bg); }
+.badge-confound, .badge-stale { color: var(--plasma-ink); background: var(--state-stale-bg); }
+
+.ht-input {
+  width: 100%; min-height: 46px; padding: 0.55rem 0.8rem; font-size: 1rem; color: var(--ink);
+  background: #FFFBF2; border: 1px solid var(--line-strong); border-radius: var(--radius);
+}
+.ht-input:focus-visible { outline: 3px solid var(--blood); outline-offset: 2px; }
+.ht-halftone { background-image: radial-gradient(rgba(179, 18, 31, 0.28) 1.4px, transparent 1.6px); background-size: 9px 9px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: fadeIn 320ms var(--ease) both; }
+.pulse-glow { box-shadow: 0 0 0 4px var(--primary-glow); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

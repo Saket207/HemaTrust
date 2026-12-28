@@ -1,0 +1,9 @@
+# Kept out of the image: secrets, and files made on your own computer.
+.env
+.env.local
+.env.*.local
+node_modules/
+dist/
+dist-demo/
+*.tsbuildinfo
+*.log
